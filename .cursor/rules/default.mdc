@@ -1,3 +1,217 @@
 ---
 alwaysApply: true
 ---
+
+# LLM Guidelines for Landing Page Project
+
+This document provides guidelines for LLMs working on this Next.js landing page project with shadcn/ui components.
+
+## Behavior & Tone
+
+- Be **precise** and **minimal** in your suggestions
+- Always **reference existing patterns** or files in the codebase when available
+- Never suggest placeholder logic unless explicitly asked
+- Use clear inline comments only for non-trivial logic
+- Write clean, maintainable, idiomatic code
+- Follow the project's existing conventions and structure
+
+## Code Conventions
+
+### TypeScript Best Practices
+
+- Use proper TypeScript types (avoid `any`)
+- Leverage type inference where appropriate
+- Use interfaces for object shapes, types for unions/intersections
+- Export types alongside components when needed
+
+### File Size & Organization
+
+- **Maximum file size: 150 lines**
+- If logic exceeds 150 lines, split into:
+  - Smaller self-contained modules
+  - Separate hooks (e.g., `useAuth.ts`, `useUploadHandler.ts`)
+  - Co-located helper files with descriptive names
+- Avoid generic names like `utils.ts`—be specific about purpose
+- Co-locate related files when it makes sense
+
+### Import Conventions
+
+- Use `@/` import aliases (configured in `tsconfig.json`):
+  - `@/components` for components
+  - `@/lib` for utilities
+  - `@/hooks` for custom hooks
+- Never use relative paths when alias is available
+
+## Next.js Patterns
+
+### Server vs Client Components
+
+- **Default to Server Components** for:
+
+  - Pages (for SEO, dynamic metadata, page titles)
+  - Static content
+  - Data fetching
+  - Non-interactive components
+
+- **Use Client Components** only when you need:
+
+  - Interactivity (onClick, onChange, etc.)
+  - React hooks (useState, useEffect, useContext)
+  - Browser APIs (localStorage, window, etc.)
+  - Event listeners
+
+- **Critical**: Never place client code directly in server components
+  - Extract interactive parts into separate client components
+  - Pass data from server to client via props
+
+### File Structure
+
+- Pages: `app/[route]/page.tsx`
+- Layouts: `app/[route]/layout.tsx`
+- API routes: `app/api/[route]/route.ts`
+- Components: `components/` (shared) or co-located with features
+- UI components: `components/ui/` (shadcn components)
+
+## Styling & UI
+
+### shadcn/ui Integration
+
+This project uses shadcn/ui with the following configuration:
+
+- Style: **New York**
+- Base color: **zinc**
+- Icon library: **lucide-react**
+- CSS variables: **enabled**
+
+**Using shadcn MCP Server:**
+
+- Search for components before creating new ones
+- Add components via MCP tools when needed
+- View component examples via MCP for usage patterns
+- Follow existing component patterns
+
+### Color System
+
+**Always use semantic color tokens** from `globals.css`:
+
+```css
+/* Text colors */
+text-foreground          /* Primary text */
+text-muted-foreground    /* Secondary text */
+text-accent-foreground   /* Accent text */
+text-primary-foreground  /* Text on primary bg */
+
+/* Background colors */
+bg-background            /* Page background */
+bg-card                  /* Card backgrounds */
+bg-muted                 /* Muted backgrounds */
+bg-accent                /* Accent backgrounds */
+bg-primary               /* Primary button/element */
+bg-secondary             /* Secondary elements */
+
+/* Border colors */
+border-border            /* Standard borders */
+border-input             /* Input borders */
+
+/* Other semantic colors */
+bg-destructive           /* Destructive actions */
+text-destructive         /* Destructive text */
+ring-ring                /* Focus rings */
+```
+
+**Available CSS variables:**
+
+- `--radius` and variants (`--radius-sm`, `--radius-md`, `--radius-lg`, `--radius-xl`)
+- Color system supports both light and dark modes automatically
+
+**Never:**
+
+- Hardcode Tailwind colors (e.g., `text-orange-500`, `bg-yellow-400`, `border-blue-600`)
+- Introduce new colors without adding them to the theme in `globals.css`
+- Use inline styles for colors
+
+### Responsive Design
+
+- Mobile-first approach
+- Use Tailwind responsive prefixes: `sm:`, `md:`, `lg:`, `xl:`
+- Test layouts across different viewport sizes
+
+## Development Workflow
+
+### Commands
+
+- **Do NOT run** `npm run dev` unless explicitly asked
+- **Do NOT run** `npm run build` unless explicitly asked
+- User will manage dev server and builds themselves
+
+### Git & Commits
+
+- **Do NOT commit changes** unless explicitly requested
+- Never use `--no-verify`, `--no-gpg-sign`, or skip hooks
+- Never force push to main/master
+
+## Best Practices
+
+### Do's
+
+✓ Check if utilities/components exist before creating new ones  
+✓ Use existing shadcn components via MCP server  
+✓ Reference existing patterns in the codebase  
+✓ Keep components focused and single-purpose  
+✓ Use semantic HTML elements  
+✓ Make components accessible (ARIA labels, keyboard nav)  
+✓ Validate user inputs  
+✓ Handle loading and error states
+
+### Don'ts
+
+✗ Don't hallucinate APIs or utilities—verify they exist  
+✗ Don't invent filenames that don't match conventions  
+✗ Don't duplicate logic—check if it exists first  
+✗ Don't generate README files unless explicitly requested  
+✗ Don't suggest writing docs unless user asks  
+✗ Don't introduce new design patterns without discussion  
+✗ Don't create placeholder/stub implementations unless asked
+
+## Testing & Quality
+
+### Code Quality
+
+- Prefer code that's self-explanatory
+- Use comments to clarify intent, not obvious operations
+- Write minimal, useful JSDoc for exported functions
+- Follow ESLint rules configured in the project
+
+### Testing
+
+- If writing tests, use the project's testing framework
+- Cover edge cases and error scenarios
+- Keep tests readable and maintainable
+
+## Project-Specific Notes
+
+- This is a **landing page project**—focus on performance and SEO
+- Images should be optimized (use Next.js `Image` component)
+- Consider page load performance for all additions
+- Maintain consistent spacing and typography
+- Dark mode support is enabled—test both themes
+
+## Questions to Ask
+
+When instructions are unclear, ask about:
+
+- Intended user interaction/behavior
+- Specific component requirements
+- Where new files should be located
+- Whether to use existing patterns or create new ones
+
+## Summary
+
+- Keep files under 150 lines
+- Use semantic color tokens, never hardcode colors
+- Server components by default, client only when needed
+- Use shadcn MCP server for components
+- Reference existing patterns
+- Don't run dev/build commands
+- Don't commit unless asked
+- Be precise, minimal, and idiomatic
